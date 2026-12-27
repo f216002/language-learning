@@ -284,13 +284,14 @@
   function filteredNotes() {
     var q = $('searchInput').value.trim().toLowerCase();
     return state.notes.filter(function (n) {
-      var key = (n.topicId || '') + '‖' + (n.topicName || '');
-      if (selectedTopicKeys.indexOf(key) === -1) return false;
+      /* 有搜尋關鍵字時搜尋全部句子，不受主題選擇限制（2026/12/27 Cheng 回報搜尋無結果修正）；
+         無關鍵字時才依主題選擇顯示。 */
       if (q) {
         var hay = [n.topicId, n.zh, n.foreign, n.roman, n.topicName].join(' ').toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
+        return hay.indexOf(q) >= 0;
       }
-      return true;
+      var key = (n.topicId || '') + '‖' + (n.topicName || '');
+      return selectedTopicKeys.indexOf(key) !== -1;
     });
   }
 
@@ -343,7 +344,8 @@
         }
         emptyMsg = '還沒有句子。去「學新句」用 AI 整理第一批，或到「設定」匯入舊站資料。';
       }
-      else if (!selectedTopicKeys.length) emptyMsg = '請先從上方選擇主題（可複選，或勾選「全選」）。';
+      else if ($('searchInput').value.trim()) emptyMsg = '沒有符合搜尋關鍵字的句子，請換一個關鍵字試試。';
+      else if (!selectedTopicKeys.length) emptyMsg = '請先從上方選擇主題（可複選，或勾選「全選」），或直接在搜尋框輸入關鍵字搜尋全部句子。';
       else emptyMsg = '沒有符合的句子，請調整主題選擇或搜尋關鍵字。';
       div.innerHTML = '<div class="empty">' + emptyMsg + '</div>';
       updateSelectCount();
