@@ -179,13 +179,18 @@
         '<div class="ls-body"><div class="ls-hi">' + themeHi(s.hi) + '</div>' +
         '<div class="ls-roman">' + themeRoman(s.roman) + '</div>' +
         '<div class="ls-zh">' + esc(s.zh) + '</div></div>' +
+        '<div class="ls-cardbtns">' +
+        '<button type="button" class="ls-repeat" data-repeat="' + i +
+        '" title="重複播放這一句">🔁</button>' +
         '<button type="button" class="ls-star' + (stars.has(i) ? ' on' : '') +
-        '" data-star="' + i + '" title="標記難句">' + (stars.has(i) ? '★' : '☆') + '</button></div>';
+        '" data-star="' + i + '" title="標記難句">' + (stars.has(i) ? '★' : '☆') +
+        '</button></div></div>';
     });
     $('lsList').innerHTML = html;
     $('lsList').querySelectorAll('.ls-sent').forEach(function (el) {
       el.addEventListener('click', function (ev) {
-        if (ev.target.dataset && ev.target.dataset.star !== undefined) return;
+        if (ev.target.dataset && (ev.target.dataset.star !== undefined ||
+            ev.target.dataset.repeat !== undefined)) return;
         seekTo(+el.dataset.i, true);
       });
     });
@@ -199,7 +204,22 @@
         applyStarFilter();
       });
     });
+    $('lsList').querySelectorAll('[data-repeat]').forEach(function (btn) {
+      btn.addEventListener('click', function () { toggleRepeat(+btn.dataset.repeat); });
+    });
     applyStarFilter();
+  }
+
+  // 2027/01/01 Cheng: repeat button on main card + every sentence card.
+  // Click = loop that sentence; click again = stop looping, play on.
+  function syncLoopUI() {
+    $('lsLoopBtn').classList.toggle('on', loop);
+    $('lsRepeatBtn').classList.toggle('on', loop);
+  }
+  function toggleRepeat(i) {
+    if (loop && cur === i) { loop = false; syncLoopUI(); render(); return; }
+    loop = true; syncLoopUI();
+    seekTo(i, true, true);
   }
 
   function applyStarFilter() {
@@ -238,6 +258,8 @@
       el.querySelector('.ls-hi').classList.toggle('ls-blurred', b);
       el.querySelector('.ls-roman').classList.toggle('ls-blurred', b);
       el.querySelector('.ls-zh').classList.toggle('ls-blurred', b || mode === 'nozh');
+      var rb = el.querySelector('.ls-repeat');
+      if (rb) rb.classList.toggle('on', loop && i === cur);
     });
     if (autoScroll && audio() && !audio().paused) {
       var el = $('lsSent' + cur);
@@ -253,8 +275,9 @@
     }
   }
 
-  function seekTo(i, play) {
+  function seekTo(i, play, keepLoop) {
     if (!S.length) return;
+    if (!keepLoop && loop) { loop = false; syncLoopUI(); }
     cur = Math.max(0, Math.min(S.length - 1, i));
     audio().currentTime = S[cur].start + 0.01;
     render();
@@ -299,9 +322,10 @@
         b.classList.toggle('on', b === e.target);
       });
     });
-    $('lsLoopBtn').addEventListener('click', function (e) {
-      loop = !loop; e.currentTarget.classList.toggle('on', loop);
+    $('lsLoopBtn').addEventListener('click', function () {
+      loop = !loop; syncLoopUI(); render();
     });
+    $('lsRepeatBtn').addEventListener('click', function () { toggleRepeat(cur); });
     $('lsPauseBtn').addEventListener('click', function (e) {
       pauseAtEnd = !pauseAtEnd; e.currentTarget.classList.toggle('on', pauseAtEnd);
     });

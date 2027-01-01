@@ -149,6 +149,9 @@ button.dark{background:#111827;border-color:#111827;color:#fff;font-weight:700}
 .ls-hi{font-size:.95rem;line-height:1.55;color:#475569}
 .ls-roman{font-size:1.18rem;font-weight:600;line-height:1.5}
 .ls-zh{font-size:.92rem;color:var(--accent)}
+.ls-cardbtns{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ls-repeat,.ls-repeat-main{border:1px solid var(--line);background:#f8fafc;border-radius:50%;width:34px;height:34px;padding:0;font-size:15px;line-height:1;cursor:pointer}
+.ls-repeat.on,.ls-repeat-main.on{background:#dbeafe;border-color:var(--accent);box-shadow:0 0 0 2px #bfdbfe}
 .ls-star{border:none;background:none;font-size:19px;padding:2px 4px;color:#cbd5e1}
 .ls-star.on{color:#d99a06}
 @media(max-width:560px){
