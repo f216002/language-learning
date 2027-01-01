@@ -241,7 +241,15 @@
     });
     if (autoScroll && audio() && !audio().paused) {
       var el = $('lsSent' + cur);
-      if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (el) {
+        // Keep the active sentence just below the sticky current-sentence card
+        var sticky = document.querySelector('.ls-sticky');
+        var off = (sticky ? sticky.offsetHeight : 0) + 124;
+        window.scrollTo({
+          top: el.getBoundingClientRect().top + window.scrollY - off,
+          behavior: 'smooth'
+        });
+      }
     }
   }
 

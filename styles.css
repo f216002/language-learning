@@ -121,19 +121,21 @@ button.dark{background:#111827;border-color:#111827;color:#fff;font-weight:700}
 .ls-ep-title{display:block;font-size:1.05rem;font-weight:700;color:var(--primary)}
 .ls-ep-sub{display:block;margin-top:4px;color:var(--ink)}
 .ls-ep-meta{display:block;margin-top:6px;color:var(--muted);font-size:.85rem}
-.ls-player{position:sticky;top:104px;z-index:8}
+/* 2027/01/01 Cheng: only current sentence + controls stick; list must stay visible below */
+.ls-sticky{position:sticky;top:104px;z-index:8;box-shadow:0 6px 18px rgba(15,23,42,.12)}
+.ls-sticky #lsCurSec{margin:0 0 4px}
 #lsCurBox{cursor:pointer}
 /* 2027/01/01 Cheng: romanization big, Devanagari small */
 #lsCurHi{font-size:1.05rem;line-height:1.55;color:#475569}
-#lsCurRoman{font-size:1.6rem;font-weight:700;line-height:1.45;margin-top:4px;min-height:1.5em}
+#lsCurRoman{font-size:1.45rem;font-weight:700;line-height:1.45;margin-top:4px}
 #lsResumeBtn{margin:4px 0 8px;border-radius:999px;background:#eff6ff;color:var(--primary);border-color:#bfdbfe;font-weight:700}
 #lsCurZh{font-size:1rem;color:var(--accent);margin-top:4px;min-height:1.5em}
 .ls-theme{color:#b3541e;font-weight:800}
 .ls-blurred{filter:blur(9px);user-select:none}
 #lsRevealHint{display:none;color:var(--muted);font-size:.88rem;text-align:center;padding:2px 0}
-.ls-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 4px}
-#lsPlayBtn{width:62px;height:62px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:26px;line-height:1}
-.ls-nav{width:46px;height:46px;border-radius:50%;font-size:19px;padding:0}
+.ls-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 2px}
+#lsPlayBtn{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:22px;line-height:1}
+.ls-nav{width:42px;height:42px;border-radius:50%;font-size:17px;padding:0}
 #lsSeek{width:100%;accent-color:var(--accent);margin:6px 0 0}
 .ls-times{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
 .ls-seg button{padding:7px 12px;font-size:.9rem;border-radius:999px}
@@ -152,6 +154,6 @@ button.dark{background:#111827;border-color:#111827;color:#fff;font-weight:700}
 @media(max-width:560px){
   .tabs button{font-size:.82rem;padding:10px 2px}
   #lsCurHi{font-size:.98rem}
-  #lsCurRoman{font-size:1.35rem}
-  .ls-player{top:100px}
+  #lsCurRoman{font-size:1.25rem}
+  .ls-sticky{top:100px}
 }
