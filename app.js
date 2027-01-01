@@ -6,7 +6,7 @@
   'use strict';
 
   /* 版本號：每次改 app.js 就 bump，並同步 index.html 的 ?v=。設定頁會顯示它。 */
-  var LL_APP_VERSION = '20261117-01';
+  var LL_APP_VERSION = '20270101-01';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -86,7 +86,7 @@
   }
 
   /* ---------- Tabs ---------- */
-  var TABS = ['library', 'learn', 'inbox', 'settings'];
+  var TABS = ['library', 'listening', 'learn', 'inbox', 'settings'];
   function switchTab(name) {
     TABS.forEach(function (t) {
       $('tab-' + t).hidden = (t !== name);

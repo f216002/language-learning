@@ -114,3 +114,41 @@ button.dark{background:#111827;border-color:#111827;color:#fff;font-weight:700}
 
 /* 20261030 效能修復：卡片跳過畫面外排版繪製（結構、勾選語義皆不動）。 */
 .note-card{content-visibility:auto;contain-intrinsic-size:auto 120px}
+
+/* ---- 🎧 聽力練習（2027/01/01） ---- */
+.ls-episode{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;cursor:pointer}
+.ls-episode:hover{border-color:var(--accent);background:#eff6ff}
+.ls-ep-title{display:block;font-size:1.05rem;font-weight:700;color:var(--primary)}
+.ls-ep-sub{display:block;margin-top:4px;color:var(--ink)}
+.ls-ep-meta{display:block;margin-top:6px;color:var(--muted);font-size:.85rem}
+.ls-player{position:sticky;top:104px;z-index:8}
+#lsCurBox{cursor:pointer}
+#lsCurHi{font-size:1.65rem;font-weight:700;line-height:1.55;min-height:2.6em}
+#lsCurRoman{font-size:1.02rem;color:#475569;margin-top:4px;min-height:1.5em}
+#lsCurZh{font-size:1rem;color:var(--accent);margin-top:4px;min-height:1.5em}
+.ls-theme{color:#b3541e;font-weight:800}
+.ls-blurred{filter:blur(9px);user-select:none}
+#lsRevealHint{display:none;color:var(--muted);font-size:.88rem;text-align:center;padding:2px 0}
+.ls-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 4px}
+#lsPlayBtn{width:62px;height:62px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:26px;line-height:1}
+.ls-nav{width:46px;height:46px;border-radius:50%;font-size:19px;padding:0}
+#lsSeek{width:100%;accent-color:var(--accent);margin:6px 0 0}
+.ls-times{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.ls-seg button{padding:7px 12px;font-size:.9rem;border-radius:999px}
+.ls-seg button.on{background:#dbeafe;border-color:var(--accent);color:var(--primary);font-weight:700}
+#lsList{max-width:860px;margin:0 auto;padding:0 12px}
+.ls-sec{font-size:1rem;color:var(--primary);margin:20px 4px 8px}
+.ls-sent{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin:0 0 8px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 110px}
+.ls-sent.active{border-color:var(--accent);background:#eff6ff}
+.ls-time{color:var(--muted);font-size:.78rem;min-width:38px;padding-top:5px;font-variant-numeric:tabular-nums}
+.ls-body{flex:1;min-width:0}
+.ls-hi{font-size:1.18rem;line-height:1.55}
+.ls-roman{font-size:.92rem;color:#475569}
+.ls-zh{font-size:.92rem;color:var(--accent)}
+.ls-star{border:none;background:none;font-size:19px;padding:2px 4px;color:#cbd5e1}
+.ls-star.on{color:#d99a06}
+@media(max-width:560px){
+  .tabs button{font-size:.82rem;padding:10px 2px}
+  #lsCurHi{font-size:1.4rem}
+  .ls-player{top:100px}
+}

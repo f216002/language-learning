@@ -10,10 +10,11 @@
 <meta name="apple-mobile-web-app-title" content="語言學習">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261117-02">
+<link rel="stylesheet" href="styles.css?v=20270101-01">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
 <script src="ll-auth.js?v=20261005-02"></script>
 <script src="ll-lang.js?v=20261229-01"></script>
@@ -47,6 +48,7 @@
 <div id="appView" hidden>
   <nav class="tabs">
     <button id="nav-library" type="button" class="active">📚 句子庫</button>
+    <button id="nav-listening" type="button">🎧 聽力</button>
     <button id="nav-learn" type="button">✨ 學新句</button>
     <button id="nav-inbox" type="button">📝 待整理</button>
     <button id="nav-settings" type="button">⚙️ 設定</button>
@@ -83,6 +85,59 @@
       <label class="select-all-row"><input type="checkbox" id="selectAllBox"> <strong>全選目前顯示句子</strong> <span id="selectCount" class="muted"></span></label>
     </div>
     <div id="noteList"></div>
+  </section>
+
+  <!-- 聽力練習（Podcast 原聲同步字幕，2027/01/01） -->
+  <section id="tab-listening" hidden>
+    <div class="card" id="lsListCard">
+      <h2>🎧 聽力練習</h2>
+      <p class="hint">Podcast 原聲播放，字幕逐句同步顯示。建議練法：① 全字幕邊聽邊看 → ② 遮中文，只看天城文與羅馬拼音 → ③ 只聽，聽完點開答案檢驗。</p>
+      <div id="lsEpisodeList"><p class="muted">切到這一頁時載入集數…</p></div>
+    </div>
+    <div id="lsPlayerCard" hidden>
+      <div class="card ls-player">
+        <div class="row between">
+          <button id="lsBackBtn" type="button">← 集數清單</button>
+          <span class="muted" id="lsCurIdx"></span>
+        </div>
+        <h2 id="lsTitle"></h2>
+        <p class="muted" id="lsSubtitle"></p>
+        <p class="muted" id="lsCurSec"></p>
+        <div id="lsCurBox">
+          <div id="lsCurHi"></div>
+          <div id="lsCurRoman"></div>
+          <div id="lsCurZh"></div>
+        </div>
+        <div id="lsRevealHint">👂 先聽，聽完點這裡看答案</div>
+        <div class="ls-controls">
+          <button id="lsPrevBtn" type="button" class="ls-nav" title="上一句">⏮</button>
+          <button id="lsPlayBtn" type="button" title="播放／暫停">▶</button>
+          <button id="lsNextBtn" type="button" class="ls-nav" title="下一句">⏭</button>
+        </div>
+        <input type="range" id="lsSeek" min="0" max="1000" value="0">
+        <div class="ls-times"><span id="lsTCur">0:00</span><span id="lsTTot"></span></div>
+        <div class="row wrap ls-seg" id="lsModeRow">
+          <span class="muted">字幕</span>
+          <button type="button" data-mode="full" class="on">全字幕</button>
+          <button type="button" data-mode="nozh">遮中文</button>
+          <button type="button" data-mode="blind">只聽（點開答案）</button>
+        </div>
+        <div class="row wrap ls-seg" id="lsSpeedRow">
+          <span class="muted">速度</span>
+          <button type="button" data-speed="0.75">0.75×</button>
+          <button type="button" data-speed="0.85">0.85×</button>
+          <button type="button" data-speed="1" class="on">1× 原速</button>
+        </div>
+        <div class="row wrap ls-seg">
+          <button id="lsLoopBtn" type="button">🔁 單句重複</button>
+          <button id="lsPauseBtn" type="button">🗣 句末停頓跟讀</button>
+          <button id="lsScrollBtn" type="button" class="on">⬇ 自動捲動</button>
+          <button id="lsStarFilterBtn" type="button">★ 只看難句</button>
+        </div>
+      </div>
+      <div id="lsList"></div>
+      <p class="hint" style="margin:12px">原聲音檔完整保留、未經重新合成；天城文／羅馬拼音／中文為 AI 解析草稿，待校對。點任一句跳到該句播放，☆ 標記難句（存在你的帳號，換裝置也在）。</p>
+    </div>
   </section>
 
   <!-- 學新句 -->
@@ -204,6 +259,8 @@
 </dialog>
 
 <audio id="llAudio" preload="auto" style="display:none"></audio>
-<script src="app.js?v=20261227-01"></script>
+<audio id="llListenAudio" preload="metadata" style="display:none"></audio>
+<script src="app.js?v=20270101-01"></script>
+<script src="ll-listening.js?v=20270101-01"></script>
 </body>
 </html>
