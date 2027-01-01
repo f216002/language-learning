@@ -142,9 +142,22 @@
       a.playbackRate = 1;
       cur = 0; revealed = -1; starOnly = false;
       $('lsStarFilterBtn').classList.remove('on');
+      // Always start from the beginning; offer resume as an explicit button
+      // (2027/01/01 Cheng: auto-resume surprised him after a test session).
+      var rb = $('lsResumeBtn');
       if (resumeAt > 5 && resumeAt < e.duration - 10) {
-        a.currentTime = resumeAt;
-        cur = idxAt(resumeAt);
+        rb.textContent = '⏩ 繼續上次 ' + fmt(resumeAt);
+        rb.hidden = false;
+        rb.onclick = function () {
+          a.currentTime = resumeAt;
+          cur = idxAt(resumeAt);
+          rb.hidden = true;
+          render();
+          a.play();
+        };
+      } else {
+        rb.hidden = true;
+        rb.onclick = null;
       }
       render();
     } catch (err) {
@@ -253,7 +266,8 @@
       if (mode === 'blind') { revealed = cur; render(); }
     });
     $('lsPlayBtn').addEventListener('click', function () {
-      if (a.paused) a.play(); else { a.pause(); saveProgress(); }
+      if (a.paused) { $('lsResumeBtn').hidden = true; a.play(); }
+      else { a.pause(); saveProgress(); }
     });
     $('lsPrevBtn').addEventListener('click', function () {
       seekTo(a.currentTime - S[cur].start > 1.2 ? cur : cur - 1, true);
