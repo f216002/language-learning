@@ -133,11 +133,13 @@ button.dark{background:#111827;border-color:#111827;color:#fff;font-weight:700}
 .ls-theme{color:#b3541e;font-weight:800}
 .ls-blurred{filter:blur(9px);user-select:none}
 #lsRevealHint{display:none;color:var(--muted);font-size:.88rem;text-align:center;padding:2px 0}
-.ls-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 2px}
-#lsPlayBtn{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:22px;line-height:1}
-.ls-nav{width:42px;height:42px;border-radius:50%;font-size:17px;padding:0}
-#lsSeek{width:100%;accent-color:var(--accent);margin:6px 0 0}
-.ls-times{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+/* 2027/01/02 Cheng: smaller play button, controls+seek+time on one row */
+.ls-sticky{padding:10px 14px}
+.ls-controls{display:flex;align-items:center;gap:8px;margin:6px 0 0}
+#lsPlayBtn{width:40px;height:40px;flex:none;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:17px;line-height:1;padding:0}
+.ls-nav{width:34px;height:34px;flex:none;border-radius:50%;font-size:14px;padding:0}
+#lsSeek{flex:1;min-width:60px;accent-color:var(--accent);margin:0}
+.ls-times{flex:none;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ls-seg button{padding:7px 12px;font-size:.9rem;border-radius:999px}
 .ls-seg button.on{background:#dbeafe;border-color:var(--accent);color:var(--primary);font-weight:700}
 #lsList{max-width:860px;margin:0 auto;padding:0 12px}
