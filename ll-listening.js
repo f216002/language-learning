@@ -264,9 +264,12 @@
     if (autoScroll && audio() && !audio().paused) {
       var el = $('lsSent' + cur);
       if (el) {
-        // Keep the active sentence just below the sticky current-sentence card
+        // Keep the active sentence below the sticky bars. On phones the
+        // current-sentence card is not sticky (2027/01/02), so only the
+        // topbar+tabs offset applies and scrolling is not pulled back up.
         var sticky = document.querySelector('.ls-sticky');
-        var off = (sticky ? sticky.offsetHeight : 0) + 124;
+        var isSticky = sticky && getComputedStyle(sticky).position === 'sticky';
+        var off = (isSticky ? sticky.offsetHeight : 0) + 124;
         window.scrollTo({
           top: el.getBoundingClientRect().top + window.scrollY - off,
           behavior: 'smooth'
