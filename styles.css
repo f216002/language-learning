@@ -154,9 +154,10 @@ button.dark{background:#111827;border-color:#111827;color:#fff;font-weight:700}
 .ls-repeat.on,.ls-repeat-main.on{background:#dbeafe;border-color:var(--accent);box-shadow:0 0 0 2px #bfdbfe}
 .ls-star{border:none;background:none;font-size:19px;padding:2px 4px;color:#cbd5e1}
 .ls-star.on{color:#d99a06}
-@media(max-width:560px){
+@media(max-width:640px){
   .tabs button{font-size:.82rem;padding:10px 2px}
   #lsCurHi{font-size:.98rem}
   #lsCurRoman{font-size:1.25rem}
-  .ls-sticky{top:100px}
+  /* 2027/01/02 Cheng: 手機版當前句卡不鎖定，長句時可往下滑看下方單句卡 */
+  .ls-sticky{position:static;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 }
