@@ -133,9 +133,12 @@ button.dark{background:#111827;border-color:#111827;color:#fff;font-weight:700}
 .ls-theme{color:#b3541e;font-weight:800}
 .ls-blurred{filter:blur(9px);user-select:none}
 #lsRevealHint{display:none;color:var(--muted);font-size:.88rem;text-align:center;padding:2px 0}
-/* 2027/01/02 Cheng: smaller play button, controls+seek+time on one row */
+/* 2027/01/02 Cheng: controls shrunk into the first row, middle */
 .ls-sticky{padding:10px 14px}
-.ls-controls{display:flex;align-items:center;gap:8px;margin:6px 0 0}
+.ls-toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ls-toprow #lsCurSec{flex:none;margin:0}
+.ls-toprow .ls-repeat-main{flex:none}
+.ls-controls{display:flex;align-items:center;gap:6px;margin:0 auto;flex:1 1 300px;max-width:540px}
 #lsPlayBtn{width:40px;height:40px;flex:none;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:17px;line-height:1;padding:0}
 .ls-nav{width:34px;height:34px;flex:none;border-radius:50%;font-size:14px;padding:0}
 #lsSeek{flex:1;min-width:60px;accent-color:var(--accent);margin:0}
